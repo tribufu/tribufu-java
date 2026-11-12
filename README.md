@@ -1,6 +1,6 @@
 # Tribufu Java
 
-Java SDK to access Tribufu APIs and services.
+Open source Java SDK for the public Tribufu API at `https://api.tribufu.com`.
 
 [![Maven][mvn-badge]][mvn-url]
 [![MIT License][mit-badge]][mit-url]
@@ -15,6 +15,15 @@ Java SDK to access Tribufu APIs and services.
 
 [Website](https://www.tribufu.com) |
 [Discord](https://www.tribufu.com/discord)
+
+## Development
+
+```sh
+./gradlew build
+```
+
+Generate the client from the public API with `./scripts/generate.ps1`. Its default schema is
+`https://api.tribufu.com/openapi.json`; `-Spec <path-or-url>` selects another OpenAPI document.
 
 ## License
 

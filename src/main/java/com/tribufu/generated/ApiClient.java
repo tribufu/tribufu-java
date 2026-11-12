@@ -61,10 +61,10 @@ import com.tribufu.generated.auth.ApiKeyAuth;
  */
 public class ApiClient {
 
-    private String basePath = "http://localhost:46400";
+    private String basePath = "https://api.tribufu.com";
     protected List<ServerConfiguration> servers = new ArrayList<ServerConfiguration>(Arrays.asList(
     new ServerConfiguration(
-      "http://localhost:46400",
+      "https://api.tribufu.com",
       "No description provided",
       new HashMap<String, ServerVariable>()
     )
@@ -160,7 +160,7 @@ public class ApiClient {
     /**
      * Set base path
      *
-     * @param basePath Base path of the URL (e.g http://localhost:46400
+     * @param basePath Base path of the URL (e.g https://api.tribufu.com
      * @return An instance of OkHttpClient
      */
     public ApiClient setBasePath(String basePath) {
