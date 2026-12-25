@@ -38,12 +38,18 @@ public class TribufuApi extends TribufuGeneratedApi {
      */
     public static final String DEFAULT_AUTH_URL = "https://auth.tribufu.com";
 
+    /**
+     * The default realm of Tribufu Auth.
+     */
+    public static final String DEFAULT_AUTH_REALM = "tribufu";
+
     private static final long TOKEN_REQUEST_TIMEOUT = 10_000;
     private static final long MAX_TOKEN_REFRESH_MARGIN = 30_000;
 
     private final Credentials credentials;
     private final OkHttpClient tokenClient;
     private String authUrl = getAuthUrl();
+    private String authRealm = DEFAULT_AUTH_REALM;
     private String accessToken;
     private long refreshAt;
 
@@ -178,6 +184,16 @@ public class TribufuApi extends TribufuGeneratedApi {
         }
     }
 
+    /**
+     * Change the realm of Tribufu Auth, where the client credentials get the access tokens.
+     */
+    public void setAuthRealm(String authRealm) {
+        synchronized (this) {
+            this.authRealm = authRealm;
+            clearAccessToken();
+        }
+    }
+
     private Response authorize(Interceptor.Chain chain) throws IOException {
         Request request = chain.request().newBuilder()
                 .header("Authorization", "Bearer " + getAccessToken())
@@ -208,7 +224,7 @@ public class TribufuApi extends TribufuGeneratedApi {
         long requestedAt = System.currentTimeMillis();
 
         Request request = new Request.Builder()
-                .url(authUrl + "/realms/tribufu/protocol/openid-connect/token")
+                .url(authUrl + "/realms/" + authRealm + "/protocol/openid-connect/token")
                 .header("Authorization", "Basic " + Base64.getEncoder().encodeToString(basic.getBytes(StandardCharsets.UTF_8)))
                 .header("Accept", "application/json")
                 .post(new FormBody.Builder().add("grant_type", "client_credentials").build())
